@@ -55,7 +55,7 @@
 
     <main class="flex-1 p-6 md:p-10 max-w-2xl mx-auto w-full">
         <header class="mb-8 border-b border-slate-200 pb-4">
-            <span class="text-xs font-bold text-sesi-red uppercase tracking-widest">Secretaria & Atendimento</span>
+            <span class="text-xs font-bold text-sesi-red uppercase tracking-widest">Portaria & Emissão</span>
             <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-3xl font-extrabold text-slate-800">Emissão de Senhas</h1><button type="button" class="theme-toggle" data-theme-toggle aria-label="Alternar tema"><span class="theme-toggle__icon">☾</span><span data-theme-label>Tema escuro</span></button><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ session.get('csrf_token', '') }}"><button class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">Sair</button></form></div>
         </header>
 

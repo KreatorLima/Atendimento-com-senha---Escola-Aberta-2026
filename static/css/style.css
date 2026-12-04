@@ -93,3 +93,30 @@ html[data-theme="light"] body[data-page="tv"] header { background:#fff!important
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }
+
+/* Login central em painel translúcido, inspirado na referência visual */
+body[data-page="login"] { position:relative; isolation:isolate; overflow-x:hidden; background:#0a192f!important; }
+.login-backdrop { position:fixed; z-index:0; inset:0; overflow:hidden; background:radial-gradient(ellipse at 72% 22%,rgba(227,6,19,.34),transparent 38%),radial-gradient(ellipse at 18% 78%,rgba(59,130,246,.38),transparent 42%),linear-gradient(135deg,#071426 0%,#0a192f 52%,#172b48 100%); }
+.login-orb { position:absolute; display:block; border-radius:50%; filter:blur(2px); animation:login-float 11s ease-in-out infinite alternate; }
+.login-orb-one { width:330px;height:330px;top:-120px;left:9%;background:radial-gradient(circle,rgba(227,6,19,.65),rgba(227,6,19,0) 70%); }
+.login-orb-two { width:420px;height:420px;right:-130px;bottom:-200px;background:radial-gradient(circle,rgba(59,130,246,.7),rgba(59,130,246,0) 70%);animation-delay:-4s; }
+.login-orb-three { width:190px;height:190px;right:16%;top:18%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%);animation-delay:-7s; }
+.login-shape { position:absolute; display:block; border:22px solid rgba(255,255,255,.09); border-radius:38px; transform:rotate(35deg); filter:drop-shadow(0 12px 28px rgba(0,0,0,.12)); }
+.login-shape-one { width:150px;height:72px;left:12%;top:36%; }
+.login-shape-two { width:205px;height:88px;right:11%;bottom:22%;transform:rotate(-28deg);border-color:rgba(227,6,19,.16); }
+.login-glass { background:rgba(255,255,255,.91);border-color:rgba(255,255,255,.55);backdrop-filter:blur(20px);box-shadow:0 28px 90px rgba(0,0,0,.3);animation:login-card-in .7s cubic-bezier(.2,.7,.2,1) both; }
+.login-label { color:#334155; }
+.login-glass .form-control { border-color:#cbd5e1;background:rgba(255,255,255,.94);color:#172033; }
+.login-glass .form-control::placeholder { color:#94a3b8; }
+.login-glass .secondary-button { border-color:#cbd5e1;color:#334155;background:rgba(255,255,255,.5); }
+.login-glass .secondary-button:hover { background:#f8fafc; }
+html[data-theme="dark"] body[data-page="login"] { background:#0a192f!important; }
+html[data-theme="dark"] .login-glass { background:rgba(15,23,42,.9);border-color:rgba(255,255,255,.14); }
+html[data-theme="dark"] .login-glass h1 { color:#f8fafc!important; }
+html[data-theme="dark"] .login-glass .login-label, html[data-theme="dark"] .login-glass .text-slate-600, html[data-theme="dark"] .login-glass .text-slate-500 { color:#cbd5e1!important; }
+html[data-theme="dark"] .login-glass .form-control { background:rgba(15,23,42,.92);border-color:#475569;color:#f8fafc; }
+html[data-theme="dark"] .login-glass .secondary-button { background:rgba(15,23,42,.5);border-color:#475569;color:#e2e8f0; }
+html[data-theme="dark"] .login-glass .secondary-button:hover { background:#1e293b; }
+@keyframes login-float { from {transform:translate3d(-8px,-10px,0) scale(.96)} to {transform:translate3d(18px,16px,0) scale(1.05)} }
+@keyframes login-card-in { from {opacity:0;transform:translateY(18px) scale(.985)} to {opacity:1;transform:translateY(0) scale(1)} }
+@media (max-width:480px) { .login-glass { border-radius:1.5rem;padding:1.5rem; } .login-shape-one { left:-64px; } .login-shape-two { right:-92px; } }

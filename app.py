@@ -242,21 +242,23 @@ inicializar_banco()
 def inicio():
     if session.get("papel") == "admin":
         return redirect(url_for("dashboard"))
-    if session.get("papel") in ("secretaria", "portaria"):
+    if session.get("papel") == "portaria":
         return redirect(url_for("emissao"))
+    if session.get("papel") == "secretaria":
+        return redirect(url_for("atendimento"))
     return redirect(url_for("login"))
 
 
 @app.route("/emissao")
 def emissao():
-    if session.get("papel") not in ("admin", "secretaria", "portaria"):
+    if session.get("papel") not in ("admin", "portaria"):
         return redirect(url_for("login", proxima="/emissao"))
     return render_template("emissao.html")
 
 
 @app.route("/atendimento")
 def atendimento():
-    if session.get("papel") != "admin":
+    if session.get("papel") not in ("admin", "secretaria"):
         return redirect(url_for("login", proxima="/atendimento"))
     return render_template("atendimento.html")
 
@@ -270,8 +272,10 @@ def tv():
 def login():
     if session.get("papel") == "admin":
         return redirect(url_for("dashboard"))
-    if session.get("papel") in ("secretaria", "portaria"):
+    if session.get("papel") == "portaria":
         return redirect(url_for("emissao"))
+    if session.get("papel") == "secretaria":
+        return redirect(url_for("atendimento"))
     if not session.get("csrf_token"):
         session["csrf_token"] = secrets.token_urlsafe(32)
     if request.method == "POST":
@@ -296,10 +300,12 @@ def login():
             if destino.startswith("/") and not destino.startswith("//"):
                 if destino == "/admin" and registro["papel"] != "admin":
                     return redirect(url_for("emissao"))
-                if destino in ("/emissao", "/") and registro["papel"] in ("secretaria", "portaria"):
+                if destino == "/emissao" and registro["papel"] not in ("admin", "portaria"):
                     return redirect(url_for("emissao"))
+                if destino == "/atendimento" and registro["papel"] not in ("admin", "secretaria"):
+                    return redirect(url_for("atendimento"))
                 return redirect(destino)
-            return redirect(url_for("dashboard") if registro["papel"] == "admin" else url_for("emissao"))
+            return redirect(url_for("dashboard") if registro["papel"] == "admin" else url_for("emissao") if registro["papel"] == "portaria" else url_for("atendimento"))
         flash("Usuário ou senha incorretos.", "erro")
     return render_template("login.html")
 
@@ -413,7 +419,7 @@ def handle_connect():
 
 @socketio.on("emitir_senha")
 def handle_emitir_senha(dados):
-    if session.get("papel") not in ("admin", "secretaria", "portaria"):
+    if session.get("papel") not in ("admin", "portaria"):
         return {"ok": False, "erro": "Entre com uma conta autorizada para emitir senhas."}
     try:
         if not isinstance(dados, dict):

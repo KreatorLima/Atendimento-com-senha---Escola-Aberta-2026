@@ -15,12 +15,14 @@
             }
         }
     </script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="{{ url_for('static', filename='js/tema.js') }}"></script>
 </head>
 <body class="bg-sesi-bg font-sans min-h-screen text-slate-800">
 
     <header class="bg-sesi-navy text-white px-6 py-3.5 flex justify-between items-center shadow-md">
         <div class="flex items-center space-x-3">
-            <div class="bg-sesi-red text-white px-3 py-1 rounded font-black text-2xl tracking-tighter">SESI</div>
+            <img class="brand-logo" src="{{ url_for('static', filename='img/logo-sesi.png') }}" alt="SESI">
             <div>
                 <h1 class="font-bold text-white text-base leading-tight">Painel de Chamada de Senhas</h1>
                 <div class="flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
@@ -28,16 +30,16 @@
                 </div>
             </div>
         </div>
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-3"><button type="button" class="theme-toggle" data-theme-toggle aria-label="Alternar tema"><span class="theme-toggle__icon">☾</span><span data-theme-label>Tema escuro</span></button><div class="flex items-center gap-4">
             <div class="text-right hidden sm:block">
                 <div class="font-bold text-white text-sm">Atendente SESI</div>
                 <div class="text-xs text-slate-300">Secretaria / Guichê 01</div>
             </div>
             <div class="w-10 h-10 rounded-full bg-sesi-red text-white font-black flex items-center justify-center text-sm border-2 border-white/20">AS</div>
-        </div>
+        </div></div>
     </header>
 
-    <main class="max-w-7xl mx-auto p-6">
+    <main class="max-w-7xl mx-auto p-4 sm:p-6">
         <div class="mb-6">
             <input type="text" id="inputBusca" onkeyup="filtrarSenhas()" placeholder="Buscar por senha, responsável, aluno ou serviço..." class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-sesi-red outline-none shadow-sm">
         </div>

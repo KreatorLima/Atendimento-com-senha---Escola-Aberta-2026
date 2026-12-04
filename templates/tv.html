@@ -22,31 +22,33 @@
         }
         .animate-call { animation: pulse-border 1.5s infinite; }
     </style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="{{ url_for('static', filename='js/tema.js') }}"></script>
 </head>
-<body class="bg-sesi-bg text-white font-sans min-h-screen flex flex-col justify-between overflow-hidden select-none">
+<body data-page="tv" class="bg-sesi-bg text-white font-sans min-h-screen flex flex-col justify-between overflow-x-hidden select-none">
 
-    <header class="bg-sesi-navy border-b border-slate-800 px-8 py-4 flex justify-between items-center shadow-2xl">
+    <header class="bg-sesi-navy border-b border-slate-800 px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap justify-between items-center gap-3 shadow-2xl">
         <div class="flex items-center space-x-4">
-            <div class="bg-sesi-red text-white px-4 py-1.5 rounded-lg font-black text-3xl tracking-tighter shadow-md">SESI</div>
+            <img class="brand-logo" src="{{ url_for('static', filename='img/logo-sesi.png') }}" alt="SESI">
             <div>
                 <h1 class="font-black text-2xl uppercase tracking-wider text-slate-100">Escola SESI</h1>
                 <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Painel de Atendimento</p>
             </div>
         </div>
-        <div class="text-right">
-            <div id="relogioHora" class="text-3xl font-black text-white tracking-widest">00:00:00</div>
+        <div class="flex items-center gap-4"><button type="button" class="theme-toggle" data-theme-toggle aria-label="Alternar tema"><span class="theme-toggle__icon">☾</span><span data-theme-label>Tema escuro</span></button><div class="text-right">
+            <div id="relogioHora" class="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-widest">00:00:00</div>
             <div id="relogioData" class="text-xs font-bold text-slate-400 uppercase tracking-wider">--/--/----</div>
-        </div>
+        </div></div>
     </header>
 
-    <main class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-8 p-8 items-stretch">
-        <section class="lg:col-span-2 bg-sesi-navy rounded-3xl border-4 border-sesi-red p-8 flex flex-col justify-between items-center text-center shadow-2xl animate-call">
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 p-4 sm:p-6 lg:p-8 items-stretch">
+        <section class="lg:col-span-2 bg-sesi-navy rounded-3xl border-4 border-sesi-red p-4 sm:p-6 lg:p-8 flex flex-col justify-between items-center text-center shadow-2xl animate-call">
             <div class="w-full flex justify-between items-center border-b border-slate-800 pb-4">
                 <span class="bg-sesi-red text-white text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-widest animate-pulse">Senha Chamada</span>
                 <span id="guicheAtual" class="text-slate-300 font-bold text-lg uppercase tracking-wider">---</span>
             </div>
             <div class="my-auto py-6">
-                <div id="senhaAtual" class="text-8xl sm:text-9xl font-black text-white tracking-widest drop-shadow-lg">---</div>
+                <div id="senhaAtual" class="text-6xl sm:text-8xl lg:text-9xl font-black text-white tracking-widest drop-shadow-lg">---</div>
                 <div id="tipoAtual" class="text-2xl sm:text-3xl font-black text-sesi-red uppercase tracking-wider mt-4">Aguardando Chamada</div>
             </div>
             <div class="w-full bg-sesi-navyLight border border-slate-700/80 rounded-2xl p-4 flex justify-around items-center text-left">
@@ -62,7 +64,7 @@
             </div>
         </section>
 
-        <section class="bg-sesi-navy rounded-3xl border border-slate-800 p-6 flex flex-col justify-between shadow-xl">
+        <section class="bg-sesi-navy rounded-3xl border border-slate-800 p-4 sm:p-6 flex flex-col justify-between shadow-xl">
             <div>
                 <h2 class="text-sm font-black text-slate-400 uppercase tracking-widest mb-4 border-b border-slate-800 pb-3">Últimas Chamadas</h2>
                 <ul id="listaUltimas" class="space-y-3">

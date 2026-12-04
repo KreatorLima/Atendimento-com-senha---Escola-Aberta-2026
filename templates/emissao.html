@@ -24,13 +24,15 @@
             #comprovanteImpressao { position: absolute; left: 0; top: 0; width: 100%; display: block !important; }
         }
     </style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="{{ url_for('static', filename='js/tema.js') }}"></script>
 </head>
 <body class="bg-sesi-bg font-sans min-h-screen flex flex-col md:flex-row">
 
     <aside class="w-full md:w-80 bg-sesi-navy text-white p-6 flex flex-col justify-between shadow-xl">
         <div>
             <div class="flex items-center space-x-3 mb-8 border-b border-slate-700 pb-5">
-                <div class="bg-sesi-red text-white font-black text-2xl tracking-tighter px-3 py-1 rounded">SESI</div>
+                <img class="brand-logo" src="{{ url_for('static', filename='img/logo-sesi.png') }}" alt="SESI">
                 <div>
                     <h2 class="text-sm font-bold uppercase tracking-wider text-slate-200">Atendimento</h2>
                     <p class="text-[10px] text-slate-400">Rede Escolar</p>
@@ -54,7 +56,7 @@
     <main class="flex-1 p-6 md:p-10 max-w-2xl mx-auto w-full">
         <header class="mb-8 border-b border-slate-200 pb-4">
             <span class="text-xs font-bold text-sesi-red uppercase tracking-widest">Secretaria & Atendimento</span>
-            <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-3xl font-extrabold text-slate-800">Emissão de Senhas</h1><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ session.get('csrf_token', '') }}"><button class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">Sair</button></form></div>
+            <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-3xl font-extrabold text-slate-800">Emissão de Senhas</h1><button type="button" class="theme-toggle" data-theme-toggle aria-label="Alternar tema"><span class="theme-toggle__icon">☾</span><span data-theme-label>Tema escuro</span></button><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ session.get('csrf_token', '') }}"><button class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">Sair</button></form></div>
         </header>
 
         <section class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200 border-t-4 border-t-sesi-red">
@@ -91,7 +93,7 @@
     </main>
 
     <div id="comprovanteImpressao" class="hidden text-center p-6 max-w-xs mx-auto font-mono text-black">
-        <h2 class="text-2xl font-black">SESI</h2>
+        <img class="print-logo" src="{{ url_for('static', filename='img/logo-sesi.png') }}" alt="SESI">
         <p class="text-[11px] font-bold uppercase border-b-2 border-black pb-2 mb-3">Escola SESI - Atendimento</p>
         <div class="my-4">
             <span class="text-xs uppercase font-bold block">Sua Senha</span>
